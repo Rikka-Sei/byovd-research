@@ -1,0 +1,23 @@
+[package]
+name = "spiderkiller-rs"
+version = "0.1.0"
+edition = "2021"
+description = "BYOVD POC — KevP64 (PowerTool) driver process termination"
+
+[dependencies]
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = [
+    "fileapi",
+    "handleapi",
+    "ioapiset",
+    "minwindef",
+    "tlhelp32",
+    "winnt",
+] }
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "z"
